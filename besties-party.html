@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Besties Party 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pink:#e8728a;--pink-light:#f4a0b4;--pink-pale:#fef0f4;--pink-border:#f7c5d3;
+  --white:#fff;--text:#3a1a24;--text-muted:#9a6070;
+}
+html,body{min-height:100%;background:var(--white);font-family:'Inter',sans-serif;color:var(--text)}
+body{display:flex;justify-content:center;align-items:flex-start;padding:1rem 0 3rem}
+.wrap{width:100%;max-width:440px;min-height:520px;padding:0 1rem}
+.screen{display:none;flex-direction:column;align-items:center;text-align:center;padding:2.5rem 1rem;animation:fadeIn 0.4s ease}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.hearts-row{display:flex;gap:8px;justify-content:center;margin-bottom:1rem;font-size:22px;color:var(--pink)}
+.tagline{font-size:11px;letter-spacing:3px;color:var(--pink-light);text-transform:uppercase;margin-bottom:.5rem}
+h1{font-family:'Playfair Display',serif;font-size:2rem;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:.5rem}
+h2{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:600;color:var(--text);margin-bottom:.4rem}
+.sub{font-size:14px;color:var(--text-muted);margin-bottom:1.5rem}
+.btn-main{background:var(--pink);color:#fff;border:none;padding:.75rem 2.5rem;border-radius:50px;font-size:15px;font-weight:500;cursor:pointer;transition:transform .15s,background .15s;letter-spacing:.5px}
+.btn-main:hover{background:var(--pink-light);transform:scale(1.03)}
+.btn-main:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-ghost{background:#fff;color:var(--pink);border:1.5px solid var(--pink-border);padding:.65rem 2rem;border-radius:50px;font-size:14px;cursor:pointer;transition:background .15s;margin-top:.5rem}
+.btn-ghost:hover{background:var(--pink-pale)}
+/* Calendar */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%;max-width:320px;margin:0 auto 1.2rem}
+.cal-header{font-size:11px;font-weight:500;color:var(--text-muted);padding:4px 0;text-align:center}
+.cal-day{padding:8px 4px;border-radius:8px;font-size:13px;cursor:pointer;border:none;background:transparent;color:var(--text);transition:background .15s;width:100%}
+.cal-day:hover{background:var(--pink-pale)}
+.cal-day.selected{background:var(--pink);color:#fff;font-weight:500}
+.cal-day.empty{cursor:default;pointer-events:none}
+.month-label{font-size:13px;font-weight:500;color:var(--text-muted);margin-bottom:.8rem}
+/* Location */
+.loc-cards{display:flex;flex-direction:column;gap:8px;width:100%;max-width:320px;margin:0 auto 1rem}
+.loc-card{background:var(--pink-pale);border:1.5px solid var(--pink-border);border-radius:14px;padding:.75rem 1rem;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:border-color .15s,background .15s;font-size:14px;color:var(--text)}
+.loc-card:hover,.loc-card.selected{border-color:var(--pink);background:var(--white)}
+.loc-input{width:100%;max-width:320px;padding:.65rem 1rem;border:1.5px solid var(--pink-border);border-radius:50px;font-size:14px;outline:none;color:var(--text);background:var(--white);font-family:'Inter',sans-serif;transition:border-color .15s;margin-bottom:.3rem}
+.loc-input:focus{border-color:var(--pink)}
+.divider-row{display:flex;align-items:center;gap:8px;width:100%;max-width:320px;margin:.5rem auto;font-size:12px;color:var(--text-muted)}
+.divider-line{flex:1;height:1px;background:var(--pink-border)}
+/* Food */
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:340px;margin:0 auto 1.2rem}
+.food-card{background:var(--pink-pale);border:1.5px solid var(--pink-border);border-radius:16px;padding:1rem .5rem;cursor:pointer;text-align:center;transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.food-card:hover{border-color:var(--pink);background:var(--white)}
+.food-card.selected{border-color:var(--pink);background:var(--white);box-shadow:0 0 0 2px var(--pink-light)}
+.food-emoji{font-size:32px;line-height:1}
+.food-name{font-size:12px;font-weight:500;color:var(--text);line-height:1.2}
+/* Floating hearts */
+.floating-hearts{position:relative;height:40px;overflow:hidden;width:100%;margin-bottom:.5rem}
+.fh{position:absolute;font-size:16px;color:var(--pink-light);animation:rise 2s ease-in-out infinite}
+@keyframes rise{0%{transform:translateY(40px);opacity:0}40%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+/* Final */
+.heart-big{font-size:52px;margin-bottom:.5rem;color:var(--pink)}
+.summary-box{background:var(--pink-pale);border:1.5px solid var(--pink-border);border-radius:16px;padding:1.25rem 1.5rem;width:100%;max-width:320px;text-align:left;margin:1rem auto}
+.summary-row{display:flex;gap:10px;align-items:flex-start;padding:.4rem 0;font-size:13px;border-bottom:1px solid var(--pink-border)}
+.summary-row:last-child{border-bottom:none}
+.s-label{color:var(--text-muted);width:65px;flex-shrink:0}
+.s-val{color:var(--text);font-weight:500;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Screen 0: Welcome -->
+  <div class="screen active" id="s0">
+    <div class="floating-hearts">
+      <span class="fh" style="left:10%;animation-delay:0s">♡</span>
+      <span class="fh" style="left:25%;animation-delay:.4s">♥</span>
+      <span class="fh" style="left:45%;animation-delay:.8s">♡</span>
+      <span class="fh" style="left:65%;animation-delay:.2s">♥</span>
+      <span class="fh" style="left:82%;animation-delay:1s">♡</span>
+    </div>
+    <div class="tagline">a little invitation</div>
+    <h1>Party karte hain<br/>bestie? 🎀</h1>
+    <p class="sub">tumhare saath celebrate karna chahti hoon ♡</p>
+    <button class="btn-main" onclick="go(1)">Haan, bilkul! 🎉</button>
+    <button class="btn-ghost" onclick="go(1)">Pehle plan toh sun</button>
+  </div>
+
+  <!-- Screen 1: Date -->
+  <div class="screen" id="s1">
+    <div class="hearts-row">♡ ♥ ♡</div>
+    <div class="tagline">step one</div>
+    <h2>Kaunsa din perfect hai?</h2>
+    <p class="sub">July 2026 mein pick karo</p>
+    <div class="month-label">July 2026</div>
+    <div class="cal-grid" id="cal"></div>
+    <button class="btn-main" id="date-btn" disabled onclick="go(2)">Date confirm karo ♡</button>
+  </div>
+
+  <!-- Screen 2: Location -->
+  <div class="screen" id="s2">
+    <div class="hearts-row">♥ ♡ ♥</div>
+    <div class="tagline">step two</div>
+    <h2>Party kahan hogi?</h2>
+    <p class="sub">ya apna spot type karo</p>
+    <div class="loc-cards">
+      <div class="loc-card" id="loc-amreen" onclick="selectLoc('Amreen Home 🏠',true)">
+        <span style="font-size:20px">🏠</span>
+        <div>
+          <div style="font-weight:500">Amreen Home</div>
+          <div style="font-size:12px;color:var(--text-muted)">cozy &amp; perfect ♡</div>
+        </div>
+      </div>
+    </div>
+    <div class="divider-row"><span class="divider-line"></span><span>ya</span><span class="divider-line"></span></div>
+    <input class="loc-input" id="loc-custom" placeholder="apna location type karo..." oninput="selectLoc(this.value,false)"/>
+    <button class="btn-main" id="loc-btn" disabled onclick="go(3)" style="margin-top:.8rem">Yahan party! 🎀</button>
+  </div>
+
+  <!-- Screen 3: Food -->
+  <div class="screen" id="s3">
+    <div class="hearts-row">♡ ♥ ♡ ♥</div>
+    <div class="tagline">step three</div>
+    <h2>Kya khaayenge?</h2>
+    <p class="sub">sab toh pakka hai 😋</p>
+    <div class="food-grid">
+      <div class="food-card selected" id="f-pp" onclick="toggleFood(this,'Pani Puri')">
+        <div class="food-emoji">🫙</div>
+        <div class="food-name">Pani Puri</div>
+      </div>
+      <div class="food-card selected" id="f-ch" onclick="toggleFood(this,'Chips')">
+        <div class="food-emoji">🍟</div>
+        <div class="food-name">Chips</div>
+      </div>
+      <div class="food-card selected" id="f-cr" onclick="toggleFood(this,'Cold Drink')">
+        <div class="food-emoji">🥤</div>
+        <div class="food-name">Cold Drink</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin-bottom:1rem">click karke deselect bhi kar sakte ho ♡</p>
+    <button class="btn-main" onclick="go(4)">Chal pakka! ♡</button>
+  </div>
+
+  <!-- Screen 4: Final -->
+  <div class="screen" id="s4">
+    <div class="floating-hearts">
+      <span class="fh" style="left:5%;animation-delay:0s">♥</span>
+      <span class="fh" style="left:20%;animation-delay:.3s">♡</span>
+      <span class="fh" style="left:40%;animation-delay:.6s">♥</span>
+      <span class="fh" style="left:60%;animation-delay:.1s">♡</span>
+      <span class="fh" style="left:78%;animation-delay:.9s">♥</span>
+      <span class="fh" style="left:92%;animation-delay:.5s">♡</span>
+    </div>
+    <div class="heart-big">♥</div>
+    <div class="tagline">it's official!</div>
+    <h2>Party pakki ho gayi ✨</h2>
+    <p class="sub">Besties ka plan set hai!</p>
+    <div class="summary-box">
+      <div class="summary-row"><span class="s-label">Kaun</span><span class="s-val">Besties 💕</span></div>
+      <div class="summary-row"><span class="s-label">Kab</span><span class="s-val" id="final-date">—</span></div>
+      <div class="summary-row"><span class="s-label">Kahan</span><span class="s-val" id="final-loc">—</span></div>
+      <div class="summary-row"><span class="s-label">Khaana</span><span class="s-val" id="final-food">—</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-muted);max-width:280px;line-height:1.7;margin-top:.5rem">
+      Yeh plan sirf ek website nahi hai — yeh ek wada hai ki hum saath mein ek perfect din banayenge. Tumhare saath har pal khaas hota hai. ♡
+    </p>
+    <div style="margin-top:1rem;font-size:14px;color:var(--pink-light)">— Amreen 🎀</div>
+  </div>
+
+</div>
+<script>
+var selDate='',selLoc='',selFood=['Pani Puri','Chips','Cold Drink'];
+
+function buildCal(){
+  var g=document.getElementById('cal');
+  ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(function(d){
+    var h=document.createElement('div');h.className='cal-header';h.textContent=d;g.appendChild(h);
+  });
+  var start=new Date(2026,6,1).getDay();
+  for(var i=0;i<start;i++){var e=document.createElement('button');e.className='cal-day empty';e.disabled=true;g.appendChild(e);}
+  for(var d=1;d<=31;d++){
+    (function(day){
+      var b=document.createElement('button');b.className='cal-day';b.textContent=day;
+      b.onclick=function(){
+        document.querySelectorAll('.cal-day').forEach(function(x){x.classList.remove('selected')});
+        b.classList.add('selected');selDate='July '+day+', 2026';
+        var db=document.getElementById('date-btn');db.disabled=false;
+      };
+      g.appendChild(b);
+    })(d);
+  }
+}
+
+function selectLoc(val,isCard){
+  selLoc=val?val.trim():'';
+  if(isCard){
+    document.getElementById('loc-amreen').classList.add('selected');
+    document.getElementById('loc-custom').value='';
+  } else {
+    document.getElementById('loc-amreen').classList.remove('selected');
+  }
+  var lb=document.getElementById('loc-btn');
+  lb.disabled=!selLoc;
+}
+
+function toggleFood(el,name){
+  el.classList.toggle('selected');
+  if(el.classList.contains('selected')){
+    if(selFood.indexOf(name)===-1)selFood.push(name);
+  } else {
+    selFood=selFood.filter(function(f){return f!==name});
+  }
+}
+
+function go(n){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+  document.getElementById('s'+n).classList.add('active');
+  if(n===4){
+    document.getElementById('final-date').textContent=selDate||'—';
+    document.getElementById('final-loc').textContent=selLoc||'—';
+    document.getElementById('final-food').textContent=selFood.length?selFood.join(' • '):'—';
+  }
+}
+buildCal();
+</script>
+</body>
+</html>
